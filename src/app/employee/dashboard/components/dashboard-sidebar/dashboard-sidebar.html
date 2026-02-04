@@ -1,0 +1,82 @@
+<!-- Dashboard Sidebar Template -->
+<aside class="dashboard-sidebar" [class.collapsed]="isCollapsed()">
+  <!-- Sidebar Header -->
+  <div class="sidebar-header">
+    <div class="sidebar-brand">
+      <div class="brand-logo" aria-hidden="true">EP</div>
+      @if (!isCollapsed()) {
+        <div class="brand-text">
+          <span class="brand-name">Company Portal</span>
+          <span class="brand-subtitle">Employee Directory</span>
+        </div>
+      }
+    </div>
+    <button 
+      class="collapse-btn"
+      (click)="toggleCollapse()"
+      [attr.aria-label]="isCollapsed() ? 'Expand sidebar' : 'Collapse sidebar'">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        @if (isCollapsed()) {
+          <polyline points="9 18 15 12 9 6"></polyline>
+        } @else {
+          <polyline points="15 18 9 12 15 6"></polyline>
+        }
+      </svg>
+    </button>
+  </div>
+
+  <!-- Navigation Menu -->
+  <nav class="sidebar-nav">
+    @for (item of menuItems; track item.id) {
+      <div class="menu-item-wrapper">
+        <a 
+          [routerLink]="item.route"
+          class="menu-item"
+          [attr.aria-label]="item.label"
+          (click)="closeMenu()">
+          <span class="material-icons menu-icon">{{ item.icon }}</span>
+          @if (!isCollapsed()) {
+            <span class="menu-label">{{ item.label }}</span>
+          }
+          @if (item.children && item.children.length > 0) {
+            <svg 
+              class="menu-arrow"
+              width="16" 
+              height="16" 
+              viewBox="0 0 24 24" 
+              fill="none" 
+              stroke="currentColor" 
+              stroke-width="2"
+              [class.rotated]="isMenuExpanded(item.id)">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          }
+        </a>
+
+        <!-- Submenu -->
+        @if (item.children && isMenuExpanded(item.id) && !isCollapsed()) {
+          <div class="submenu">
+            @for (child of item.children; track child.id) {
+              <a [routerLink]="child.route" class="submenu-item" (click)="closeMenu()">
+                {{ child.label }}
+              </a>
+            }
+          </div>
+        }
+      </div>
+    }
+  </nav>
+
+  <!-- Sidebar Footer -->
+  @if (!isCollapsed()) {
+    <div class="sidebar-footer">
+      <div class="footer-info">
+        <p class="footer-label">Need Help?</p>
+        <button class="help-btn">
+          <span class="material-icons" aria-hidden="true">support_agent</span>
+          Contact Support
+        </button>
+      </div>
+    </div>
+  }
+</aside>

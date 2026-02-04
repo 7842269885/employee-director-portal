@@ -1,0 +1,26 @@
+<div class="work-progress-container">
+  <div class="section-header">
+    <h2>Work Progress</h2>
+    <p>Current tasks and project status</p>
+  </div>
+
+  <div class="progress-grid">
+    <div *ngFor="let task of tasks()" class="progress-card">
+      <div class="card-header">
+        <h3>{{ task.title }}</h3>
+        <span [ngClass]="'badge ' + getStatusBadgeClass(task.status)">
+          {{ task.status }}
+        </span>
+      </div>
+
+      <p class="task-description">{{ task.description }}</p>
+
+      <div class="progress-section">
+        <div class="progress-bar">
+          <div class="progress-fill" [style.width.%]="task.progress"></div>
+        </div>
+        <span class="progress-text">{{ task.progress }}% Complete</span>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,43 @@
+<div class="data-manager">
+  <div class="card editor">
+    <h4>Add / Edit Setting</h4>
+    <div class="row">
+      <input class="input" placeholder="Setting Key" [(ngModel)]="newKey" />
+      <input class="input" placeholder="Setting Value" [(ngModel)]="newValue" />
+      <div class="actions">
+        <button class="btn btn-primary" (click)="addItem()">
+          <span class="material-icons">add</span> Add
+        </button>
+        <button class="btn btn-success" *ngIf="editId()" (click)="saveEdit()">
+          <span class="material-icons">save</span> Save
+        </button>
+        <button class="btn btn-secondary" (click)="cancelEdit()">
+          <span class="material-icons">close</span> Cancel
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card list">
+    <h4>Existing Settings</h4>
+    <ul *ngIf="items().length > 0; else noItems">
+      <li *ngFor="let it of items()" class="setting-item">
+        <div class="kv">
+          <strong>{{ it.key }}</strong>
+          <span class="val">{{ it.value }}</span>
+        </div>
+        <div class="controls">
+          <button class="btn btn-info btn-sm" (click)="startEdit(it)">
+            <span class="material-icons">edit</span>
+          </button>
+          <button class="btn btn-danger btn-sm" (click)="removeItem(it.id)">
+            <span class="material-icons">delete</span>
+          </button>
+        </div>
+      </li>
+    </ul>
+    <ng-template #noItems>
+      <p class="empty-state">No settings yet. Add one above!</p>
+    </ng-template>
+  </div>
+</div>

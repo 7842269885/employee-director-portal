@@ -1,0 +1,32 @@
+<div class="login-container">
+  <div class="login-card">
+    <h2>Employee Directory System</h2>
+
+    <div class="tabs">
+      <button 
+        [class.active]="role === 'employee'" 
+        (click)="role='employee'">
+        Employee Login
+      </button>
+
+      <button 
+        [class.active]="role === 'admin'" 
+        (click)="role='admin'">
+        Admin Login
+      </button>
+    </div>
+    <div class="fields">
+      <input type="text" [placeholder]="role === 'employee' ? 'Employee ID or Corporate Email' : 'Admin Email'" [(ngModel)]="identifier">
+      <div class="error" *ngIf="!identifier && error">Please enter your {{ role === 'employee' ? 'ID or email' : 'email' }}.</div>
+
+      <input type="password" [placeholder]="role === 'employee' ? 'Employee Password' : 'Admin Password'" [(ngModel)]="password">
+      <div class="error" *ngIf="!password && error">Please enter your password.</div>
+
+      <div class="error" *ngIf="error && identifier && password">{{error}}</div>
+
+      <button class="login-btn" (click)="login()" [disabled]="loading">
+        {{ loading ? 'Signing in…' : 'Login' }}
+      </button>
+    </div>
+  </div>
+</div>

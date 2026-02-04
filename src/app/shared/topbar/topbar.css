@@ -1,0 +1,4 @@
+.topbar{display:flex;align-items:center;padding:12px 20px;background:#fff;border-bottom:1px solid #eef2f6}
+.brand{font-weight:600;color:#0b5ed7}
+.spacer{flex:1}
+.profile .icon{background:#f1f5f9;border:0;padding:8px;border-radius:8px}

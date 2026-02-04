@@ -1,0 +1,37 @@
+/* Announcements Panel - Optimized */
+.announcements-panel { background: white; border-radius: 0.75rem; box-shadow: 0 1px 3px rgba(0,0,0,0.08); border: 1px solid #e2e8f0; overflow: hidden; transition: all 0.2s; }
+.announcements-panel:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.12); }
+
+.panel-header { padding: 1rem 1.25rem; border-bottom: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%); }
+.panel-title { margin: 0; font-size: 1rem; font-weight: 700; color: #1e293b; display: flex; align-items: center; gap: 0.5rem; }
+
+.announcements-list { list-style: none; margin: 0; padding: 0; max-height: 500px; overflow-y: auto; }
+.announcement-item { padding: 1rem 1.25rem; border-bottom: 1px solid #f1f5f9; transition: background 0.2s; }
+.announcement-item:hover { background: #f8fafc; }
+.announcement-item:last-child { border-bottom: none; }
+
+.announcement-header { display: flex; align-items: flex-start; gap: 0.75rem; margin-bottom: 0.5rem; }
+.announcement-icon { flex-shrink: 0; padding-top: 0.125rem; }
+.announcement-title-row { flex: 1; }
+.announcement-title { margin: 0; font-size: 0.95rem; font-weight: 700; color: #1e293b; }
+
+.priority-badge { display: inline-block; font-size: 0.65rem; font-weight: 700; padding: 0.25rem 0.5rem; border-radius: 0.25rem; text-transform: uppercase; margin-left: 0.5rem; }
+.priority-high { background: #fee2e2; color: #7f1d1d; }
+.priority-medium { background: #fef3c7; color: #854d0e; }
+.priority-low { background: #d1fae5; color: #065f46; }
+
+.announcement-content { font-size: 0.875rem; color: #64748b; margin: 0.5rem 0; line-height: 1.4; }
+
+.announcement-footer { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; font-size: 0.8125rem; color: #94a3b8; }
+
+.file-badge { background: #f1f5f9; color: #475569; padding: 0.25rem 0.5rem; border-radius: 0.25rem; font-size: 0.75rem; }
+
+.view-all-section { padding: 1rem 1.25rem; border-top: 1px solid #e2e8f0; background: #f8fafc; text-align: center; }
+.view-all-link { color: #0d47a1; text-decoration: none; font-weight: 600; font-size: 0.875rem; }
+.view-all-link:hover { text-decoration: underline; }
+
+@media (max-width: 768px) {
+  .announcements-panel { border-radius: 0.5rem; }
+  .announcement-item { padding: 0.875rem 1rem; }
+  .announcement-title { font-size: 0.875rem; }
+}

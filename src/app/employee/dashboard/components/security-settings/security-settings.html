@@ -1,0 +1,133 @@
+<div class="security-settings-container">
+  <h2>Security Settings</h2>
+  <p class="subtitle">Manage your account security and privacy</p>
+
+  <!-- Security Features Section -->
+  <div class="section">
+    <h3>
+      <span class="material-icons">security</span>
+      Security Features
+    </h3>
+
+    <div class="security-features">
+      <div *ngFor="let setting of securitySettings()" class="security-card">
+        <div class="card-header">
+          <div class="setting-info">
+            <span class="setting-icon material-icons">{{ setting.icon }}</span>
+            <div class="setting-text">
+              <h4>{{ setting.title }}</h4>
+              <p>{{ setting.description }}</p>
+            </div>
+          </div>
+          <div class="setting-toggle">
+            <label class="toggle-switch">
+              <input
+                type="checkbox"
+                [checked]="setting.enabled"
+                (change)="toggleSetting(setting.id)"
+              />
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+        <div *ngIf="setting.action" class="card-action">
+          <button class="btn-action">{{ setting.action }}</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Active Sessions Section -->
+  <div class="section">
+    <div class="section-header">
+      <h3>
+        <span class="material-icons">devices</span>
+        Active Sessions
+      </h3>
+      <button class="btn-secondary" (click)="logoutAllOtherSessions()">
+        Logout All Other Sessions
+      </button>
+    </div>
+
+    <div class="sessions-list">
+      <div *ngFor="let session of activeSessions(); let i = index" class="session-card">
+        <div class="session-device">
+          <span class="device-icon material-icons">
+            {{ session.device.includes('iPad') ? 'tablet_mac' : session.device.includes('Android') ? 'phone_android' : 'computer' }}
+          </span>
+          <div class="device-info">
+            <h4>{{ session.device }}</h4>
+            <p>{{ session.location }}</p>
+          </div>
+        </div>
+        <div class="session-meta">
+          <span class="active-badge" *ngIf="session.current">Current Device</span>
+          <span class="last-active">{{ session.lastActive }}</span>
+        </div>
+        <button
+          *ngIf="!session.current"
+          (click)="revokeSession(i)"
+          class="btn-revoke"
+          title="Logout from this device"
+        >
+          <span class="material-icons">logout</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recent Activity Section -->
+  <div class="section">
+    <h3>
+      <span class="material-icons">history</span>
+      Recent Activity
+    </h3>
+
+    <div class="activity-timeline">
+      <div *ngFor="let activity of recentActivity" class="activity-item">
+        <div class="activity-time">
+          <div class="time-dot"></div>
+          <div class="time-text">
+            <strong>{{ activity.date }}</strong>
+            <small>{{ activity.time }}</small>
+          </div>
+        </div>
+        <div class="activity-details">
+          <p class="activity-action">{{ activity.action }}</p>
+          <span class="activity-device">{{ activity.device }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Trusted Devices Section -->
+  <div class="section">
+    <h3>
+      <span class="material-icons">verified</span>
+      Trusted Devices
+    </h3>
+    <p class="section-description">Devices that can skip additional verification steps</p>
+
+    <div class="empty-state">
+      <span class="material-icons">devices_other</span>
+      <p>No trusted devices yet</p>
+      <small>Devices will appear here after you enable two-factor authentication</small>
+    </div>
+  </div>
+
+  <!-- Security Tips -->
+  <div class="security-tips">
+    <h4>
+      <span class="material-icons">info</span>
+      Security Recommendations
+    </h4>
+    <ul>
+      <li>Enable two-factor authentication for enhanced security</li>
+      <li>Review your active sessions regularly and logout unused devices</li>
+      <li>Use a strong, unique password that you don't use elsewhere</li>
+      <li>Keep your recovery email and phone number updated</li>
+      <li>Don't share your login credentials with anyone</li>
+      <li>Check your recent activity regularly for unauthorized access</li>
+    </ul>
+  </div>
+</div>

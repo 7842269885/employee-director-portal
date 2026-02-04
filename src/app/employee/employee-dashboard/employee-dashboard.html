@@ -1,0 +1,13 @@
+<div class="layout">
+  <app-topbar></app-topbar>
+  <div class="container">
+    <app-sidebar role="employee"></app-sidebar>
+    <main class="content">
+      <div class="welcome">
+        <h2>Welcome back, {{userName}}! 👋</h2>
+        <p>Total Employees: {{totalEmployees}}</p>
+      </div>
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>

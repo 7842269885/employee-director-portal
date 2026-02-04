@@ -1,0 +1,42 @@
+<!-- Main Dashboard Home Page Container -->
+<div class="dashboard-container">
+  <!-- Fixed Header Component -->
+  <app-dashboard-header (sidebarToggle)="toggleSidebar()"></app-dashboard-header>
+
+  <!-- Dashboard Sidebar Navigation -->
+  <app-dashboard-sidebar [collapsed]="sidebarCollapsed()"></app-dashboard-sidebar>
+
+  <!-- Main Content Area with 2-Column Grid Layout -->
+  <main class="dashboard-main">
+    <!-- Left Column: 3 Sections -->
+    <div class="dashboard-column dashboard-column-left">
+      <!-- Section 1: Holiday Calendar Card -->
+      <section class="dashboard-card-wrapper">
+        <app-holiday-calendar-card></app-holiday-calendar-card>
+      </section>
+
+      <!-- Section 2: Work Progress Card -->
+      <section class="dashboard-card-wrapper">
+        <app-task-progress-card></app-task-progress-card>
+      </section>
+
+      <!-- Section 3: Approvals Card -->
+      <section class="dashboard-card-wrapper">
+        <app-approvals-card></app-approvals-card>
+      </section>
+    </div>
+
+    <!-- Right Column: 2 Sections -->
+    <div class="dashboard-column dashboard-column-right">
+      <!-- Section 4: Notifications Panel -->
+      <section class="dashboard-card-wrapper">
+        <app-notifications-panel></app-notifications-panel>
+      </section>
+
+      <!-- Section 5: Announcements/Circulars Panel -->
+      <section class="dashboard-card-wrapper">
+        <app-announcements-panel></app-announcements-panel>
+      </section>
+    </div>
+  </main>
+</div>

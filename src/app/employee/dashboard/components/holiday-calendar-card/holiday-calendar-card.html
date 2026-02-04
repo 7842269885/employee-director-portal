@@ -1,0 +1,97 @@
+<!-- Holiday Calendar Card Container -->
+<div class="calendar-card">
+  <!-- Card Header: Title and Controls -->
+  <div class="calendar-header">
+    <h3 class="calendar-title">
+      <span class="icon">📅</span>
+      Holiday Calendar
+    </h3>
+    <div class="calendar-controls">
+      <button 
+        class="btn-icon" 
+        (click)="previousMonth()"
+        aria-label="Previous month"
+        title="Previous Month">
+        &lt;
+      </button>
+      <span class="month-display">
+        {{ monthNames[currentMonth] }} {{ currentYear }}
+      </span>
+      <button 
+        class="btn-icon" 
+        (click)="nextMonth()"
+        aria-label="Next month"
+        title="Next Month">
+        &gt;
+      </button>
+      <button 
+        class="btn-today" 
+        (click)="goToToday()"
+        aria-label="Go to today">
+        Today
+      </button>
+    </div>
+  </div>
+
+  <!-- Calendar Content -->
+  <div class="calendar-content">
+    <!-- Day Headers: Sun to Sat -->
+    <div class="calendar-grid">
+      <!-- Day abbreviation headers -->
+      <div *ngFor="let dayHeader of dayHeaders" class="day-header">
+        {{ dayHeader }}
+      </div>
+
+      <!-- Calendar Days -->
+      <div 
+        *ngFor="let day of calendarDays()" 
+        [class.calendar-day]="day !== null"
+        [class.empty-day]="day === null"
+        [class.today]="isToday(day)"
+        [class.has-holiday]="hasHoliday(day)"
+        [title]="hasHoliday(day) ? getHolidayName(day) : ''">
+        
+        <!-- Day Number -->
+        <span class="day-number">{{ day }}</span>
+
+        <!-- Holiday Indicator Badge -->
+        @if (hasHoliday(day)) {
+          <div class="holiday-badge" 
+            [attr.data-holiday]="getHolidayName(day)">
+            <span class="holiday-dot"></span>
+          </div>
+        }
+      </div>
+    </div>
+
+    <!-- Legend -->
+    <div class="calendar-legend">
+      <div class="legend-item">
+        <span class="legend-dot today-dot"></span>
+        <span class="legend-text">Today</span>
+      </div>
+      <div class="legend-item">
+        <span class="legend-dot holiday-dot"></span>
+        <span class="legend-text">Holiday</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Upcoming Holidays List -->
+  @if ((dashboardData()?.holidays || []).length > 0) {
+    <div class="upcoming-holidays">
+      <h4 class="upcoming-title">Upcoming Holidays</h4>
+      <ul class="holidays-list">
+        @for (holiday of dashboardData()!.holidays | slice:0:3; track holiday.id) {
+          <li class="holiday-item">
+            <span class="holiday-icon">🎉</span>
+            <div class="holiday-info">
+              <span class="holiday-name">{{ holiday.name }}</span>
+              <span class="holiday-date">{{ holiday.date | date: 'MMM dd, yyyy' }}</span>
+            </div>
+          </li>
+        }
+      </ul>
+    </div>
+  }
+</div>

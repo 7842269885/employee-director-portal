@@ -1,0 +1,84 @@
+<!-- Approvals Card Container -->
+<div class="approvals-card">
+  <!-- Card Header -->
+  <div class="approvals-header">
+    <h3 class="approvals-title">
+      <span class="icon">⚙️</span>
+      Pending Approvals
+    </h3>
+    <span class="pending-badge">{{ pendingApprovalsCount() }}</span>
+  </div>
+
+  <!-- Approvals List -->
+  @if ((dashboardData()?.approvals || []).length > 0) {
+    <div class="approvals-content">
+      <ul class="approvals-list">
+        @for (approval of sortedApprovals(); track approval.id) {
+          <li class="approval-item" [class]="'approval-' + approval.status">
+            <!-- Approval Type Icon -->
+            <span class="approval-type-icon">
+              {{ getTypeIcon(approval.type) }}
+            </span>
+
+            <!-- Approval Details -->
+            <div class="approval-details">
+              <div class="approval-header-row">
+                <span class="approval-requester">{{ approval.requesterName || approval.employeeName }}</span>
+                <span [class]="'approval-status ' + getStatusClass(approval.status)">
+                  {{ approval.status === 'pending' ? 'Pending' : 
+                     approval.status === 'approved' ? 'Approved' : 'Rejected' }}
+                </span>
+              </div>
+              <div class="approval-description">
+                <span class="approval-type-label">{{ getTypeLabel(approval.type) }}</span>
+                <span class="approval-sep">—</span>
+                <span class="approval-title">{{ approval.title || approval.description }}</span>
+              </div>
+              <div class="approval-footer-row">
+                <span class="approval-date">{{ approval.requestDate | date: 'MMM dd' }}</span>
+                @if (approval.priority) {
+                  <span class="approval-priority"
+                    [style.backgroundColor]="getPriorityColor(approval.priority) + '20'"
+                    [style.color]="getPriorityColor(approval.priority)">
+                    {{ approval.priority | titlecase }}
+                  </span>
+                }
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            @if (approval.status === 'pending') {
+              <div class="approval-actions">
+                <button 
+                  class="btn-action btn-approve"
+                  (click)="approveRequest(approval)"
+                  aria-label="Approve"
+                  title="Approve">
+                  ✓
+                </button>
+                <button 
+                  class="btn-action btn-reject"
+                  (click)="rejectRequest(approval)"
+                  aria-label="Reject"
+                  title="Reject">
+                  ✕
+                </button>
+              </div>
+            } @else {
+              <div class="approval-actions-disabled">
+                <span class="action-badge">Done</span>
+              </div>
+            }
+          </li>
+        }
+      </ul>
+    </div>
+  } @else {
+    <!-- Empty State -->
+    <div class="empty-state">
+      <span class="empty-icon">✓</span>
+      <p class="empty-text">All approvals completed!</p>
+      <p class="empty-subtext">No pending requests at the moment</p>
+    </div>
+  }
+</div>

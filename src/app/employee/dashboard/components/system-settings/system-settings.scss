@@ -1,0 +1,54 @@
+/* System Settings - Optimized */
+h2 { margin: 0 0 0.5rem; font-size: 1.5rem; color: #1e293b; }
+.subtitle { margin: 0 0 2rem; color: #64748b; font-size: 0.95rem; }
+
+.section { margin-bottom: 2.5rem; }
+
+h3 { margin: 0 0 1.5rem; display: flex; align-items: center; gap: 0.75rem; font-size: 1.25rem; color: #1e293b; }
+h3 .material-icons { font-size: 1.75rem; color: #0d47a1; }
+
+.section-description { color: #64748b; font-size: 0.9rem; margin-top: -1rem; margin-bottom: 1.5rem; }
+
+/* Display Settings */
+.settings-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+
+.setting-card { background: white; border: 1px solid #e2e8f0; border-radius: 0.75rem; padding: 1.5rem; transition: all 0.2s; }
+.setting-card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+
+.setting-header { display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1rem; }
+.setting-header .material-icons { font-size: 1.75rem; color: #0d47a1; }
+.setting-header h4 { margin: 0 0 0.25rem; color: #1e293b; }
+.setting-header p { margin: 0; color: #64748b; font-size: 0.85rem; }
+
+.theme-selector { display: flex; gap: 0.75rem; }
+.theme-btn { background: white; border: 2px solid #e2e8f0; color: #64748b; padding: 0.75rem 1rem; border-radius: 0.5rem; cursor: pointer; font-weight: 600; transition: all 0.2s; display: flex; align-items: center; gap: 0.5rem; font-size: 0.9rem; }
+.theme-btn:hover { border-color: #0d47a1; color: #0d47a1; }
+.theme-btn.active { background: rgba(13, 71, 161, 0.1); border-color: #0d47a1; color: #0d47a1; font-weight: 700; }
+
+.form-select { width: 100%; padding: 0.75rem 1rem; border: 1px solid #e2e8f0; border-radius: 0.5rem; font-size: 0.95rem; cursor: pointer; background: white; transition: all 0.2s; }
+.form-select:focus { outline: none; border-color: #0d47a1; box-shadow: 0 0 0 3px rgba(13, 71, 161, 0.1); }
+
+/* Notification Settings */
+.notification-settings { display: flex; flex-direction: column; gap: 1.5rem; }
+
+.preference-group { background: white; border: 1px solid #e2e8f0; border-radius: 0.75rem; padding: 1.5rem; transition: all 0.2s; }
+.preference-group:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+
+.group-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 2px solid #f1f5f9; }
+.group-icon { font-size: 1.75rem; color: #0d47a1; }
+
+.subcategories { display: flex; flex-direction: column; gap: 0.75rem; }
+
+.subcategory-item { display: flex; justify-content: space-between; align-items: center; padding: 0.75rem; background: #f8fafc; border-radius: 0.5rem; }
+
+.notification-channels { display: flex; gap: 0.75rem; }
+
+.channel-checkbox { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border: 2px solid #e2e8f0; border-radius: 0.5rem; cursor: pointer; transition: all 0.2s; background: white; }
+.channel-checkbox:hover { border-color: #0d47a1; background: #eff6ff; }
+.channel-checkbox input { display: none; }
+.channel-checkbox .material-icons { font-size: 1.25rem; color: #cbd5e1; transition: color 0.2s; }
+
+@media (max-width: 768px) {
+  .settings-grid { grid-template-columns: 1fr; }
+  .form-actions { flex-direction: column; }
+}

@@ -1,0 +1,14 @@
+<div class="details-card" *ngIf="emp">
+  <button routerLink="/employee/directory">← Back</button>
+  <div class="card">
+    <div class="avatar">{{emp.name.charAt(0)}}</div>
+    <div class="info">
+      <h2>{{emp.name}}</h2>
+      <div><strong>ID:</strong> {{emp.id}}</div>
+      <div><strong>Department:</strong> {{emp.department}}</div>
+      <div><strong>Role:</strong> {{emp.role}}</div>
+      <div><strong>Email:</strong> {{emp.email}}</div>
+      <div><strong>Location:</strong> {{emp.location}}</div>
+    </div>
+  </div>
+</div>

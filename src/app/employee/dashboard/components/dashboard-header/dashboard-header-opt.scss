@@ -1,0 +1,34 @@
+/* Dashboard Header - Optimized */
+.dashboard-header { position: sticky; top: 0; z-index: 1000; background: #f5f7fa; border-bottom: 1px solid #e2e8f0; padding: 1rem 2rem; display: flex; align-items: center; justify-content: space-between; gap: 2rem; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+
+.header-left { display: flex; align-items: center; gap: 1.5rem; flex: 1; min-width: 0; }
+.sidebar-toggle { background: white; border: 1px solid #e2e8f0; color: #64748b; border-radius: 0.5rem; padding: 0.5rem; cursor: pointer; transition: all 0.2s; }
+.sidebar-toggle:hover { background: #eff6ff; border-color: #0d47a1; color: #0d47a1; }
+
+.logo { display: flex; align-items: center; gap: 0.75rem; }
+.logo-icon { font-size: 2rem; color: #0d47a1; }
+.logo-name { font-weight: 700; color: #1e293b; }
+.logo-subtitle { font-size: 0.75rem; color: #94a3b8; }
+
+.page-title { margin: 0; font-size: 1.25rem; font-weight: 600; color: #1e293b; }
+
+.header-middle { flex: 1; max-width: 400px; }
+.search-box { display: flex; align-items: center; gap: 0.75rem; background: white; border: 1px solid #e2e8f0; border-radius: 0.5rem; padding: 0.75rem 1rem; }
+.search-box input { flex: 1; border: none; outline: none; font-size: 0.9rem; }
+
+.header-right { display: flex; align-items: center; gap: 0.5rem; }
+.header-icon-btn { background: white; border: 1px solid #e2e8f0; color: #64748b; border-radius: 0.5rem; padding: 0.5rem; cursor: pointer; transition: all 0.2s; position: relative; }
+.header-icon-btn:hover { background: #eff6ff; border-color: #0d47a1; }
+.badge { position: absolute; top: -4px; right: -4px; background: #dc2626; color: white; border-radius: 50%; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; font-size: 0.65rem; font-weight: 700; }
+
+.profile-btn { background: white; border: 1px solid #e2e8f0; color: #64748b; border-radius: 0.5rem; padding: 0.5rem 1rem; cursor: pointer; display: flex; align-items: center; gap: 0.5rem; transition: all 0.2s; }
+.profile-btn:hover { background: #eff6ff; border-color: #0d47a1; }
+.avatar { width: 32px; height: 32px; border-radius: 50%; background: #0d47a1; color: white; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 0.85rem; }
+
+.notification-dropdown, .user-dropdown { position: absolute; top: 100%; right: 0; background: white; border: 1px solid #e2e8f0; border-radius: 0.5rem; box-shadow: 0 4px 12px rgba(0,0,0,0.1); z-index: 2000; min-width: 300px; margin-top: 0.5rem; }
+
+@media (max-width: 768px) {
+  .dashboard-header { padding: 0.75rem 1rem; gap: 1rem; }
+  .page-title { display: none; }
+  .header-middle { display: none; }
+}

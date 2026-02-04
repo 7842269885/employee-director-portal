@@ -1,0 +1,20 @@
+<div class="manage">
+  <div class="header"><h2>Manage Employees</h2><a routerLink="/admin/add-employee" class="btn">Add Employee</a></div>
+  <table class="emp-table">
+    <thead><tr><th>ID</th><th>Name</th><th>Department</th><th>Role</th><th>Location</th><th>Actions</th></tr></thead>
+    <tbody>
+      <tr *ngFor="let e of employees">
+        <td>{{e.id}}</td>
+        <td>{{e.name}}</td>
+        <td>{{e.department}}</td>
+        <td>{{e.role}}</td>
+        <td>{{e.location}}</td>
+        <td>
+          <a [routerLink]="['/admin/view', e.id]">View</a> |
+          <a [routerLink]="['/admin/edit', e.id]">Edit</a> |
+          <a (click)="delete(e.id)">Delete</a>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,100 @@
+<div class="leaves-container">
+  <!-- Leave Balance Cards -->
+  <div class="balance-section">
+    <h3>Your Leave Balance</h3>
+    <div class="balance-cards">
+      <div class="balance-card" *ngFor="let b of balances">
+        <div class="card-header">{{ b.type | titlecase }} Leave</div>
+        <div class="balance-row">
+          <span>Total:</span>
+          <strong>{{ b.total }}</strong>
+        </div>
+        <div class="balance-row">
+          <span>Used:</span>
+          <strong style="color: #dc2626">{{ b.used }}</strong>
+        </div>
+        <div class="balance-row highlight">
+          <span>Available:</span>
+          <strong style="color: #059669">{{ b.available }}</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Apply Leave Form -->
+  <div class="apply-leave-section">
+    <h3>Apply for Leave</h3>
+    <div class="form-card">
+      <div class="form-group">
+        <label>Leave Type</label>
+        <select [(ngModel)]="leaveType" [disabled]="submitting">
+          <option value="annual">Annual Leave</option>
+          <option value="sick">Sick Leave</option>
+          <option value="casual">Casual Leave</option>
+        </select>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>From Date</label>
+          <input type="date" [(ngModel)]="fromDate" [disabled]="submitting" />
+        </div>
+        <div class="form-group">
+          <label>To Date</label>
+          <input type="date" [(ngModel)]="toDate" [disabled]="submitting" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Reason</label>
+        <textarea [(ngModel)]="reason" [disabled]="submitting" placeholder="Enter reason for leave"></textarea>
+      </div>
+
+      <div *ngIf="submitMessage" class="message" [class.success]="submitMessage.includes('successfully')">
+        {{ submitMessage }}
+      </div>
+
+      <button class="submit-btn" (click)="applyLeave()" [disabled]="submitting">
+        {{ submitting ? 'Submitting...' : 'Apply Leave' }}
+      </button>
+    </div>
+  </div>
+
+  <!-- Leave History -->
+  <div class="history-section">
+    <h3>Leave History</h3>
+    <div class="table-card">
+      <table *ngIf="leaveHistory.length > 0">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Type</th>
+            <th>From Date</th>
+            <th>To Date</th>
+            <th>Days</th>
+            <th>Reason</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let leave of leaveHistory">
+            <td>{{ leave.id }}</td>
+            <td>{{ leave.type | titlecase }}</td>
+            <td>{{ leave.fromDate }}</td>
+            <td>{{ leave.toDate }}</td>
+            <td>{{ leave.days }}</td>
+            <td>{{ leave.reason }}</td>
+            <td>
+              <span class="status" [class]="'status-' + leave.status">
+                {{ leave.status | titlecase }}
+              </span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <div *ngIf="leaveHistory.length === 0" class="no-data">
+        No leave requests found.
+      </div>
+    </div>
+  </div>
+</div>

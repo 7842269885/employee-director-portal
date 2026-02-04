@@ -1,0 +1,35 @@
+<div class="directory">
+  <div class="controls">
+    <input placeholder="Search by name or ID" [(ngModel)]="query">
+    <select [(ngModel)]="dept">
+      <option value="">All Departments</option>
+      <option>Engineering</option>
+      <option>Design</option>
+      <option>HR</option>
+    </select>
+    <select [(ngModel)]="location">
+      <option value="">All Locations</option>
+      <option>Bengaluru</option>
+      <option>Hyderabad</option>
+      <option>Pune</option>
+    </select>
+  </div>
+
+  <div class="cards">
+    <table class="emp-table">
+      <thead>
+        <tr><th>Employee ID</th><th>Name</th><th>Department</th><th>Role</th><th>Location</th><th></th></tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let e of filtered">
+          <td>{{e.id}}</td>
+          <td>{{e.name}}</td>
+          <td>{{e.department}}</td>
+          <td>{{e.role}}</td>
+          <td>{{e.location}}</td>
+          <td><a [routerLink]="['/employee/details', e.id]">View</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

@@ -1,0 +1,182 @@
+<div class="admin-dashboard__wrapper">
+  <app-topbar></app-topbar>
+  <div class="admin-dashboard__container">
+    <app-sidebar role="admin"></app-sidebar>
+    <main class="admin-dashboard__content">
+      <!-- Header Section -->
+      <div class="admin-dashboard__header">
+        <div class="admin-dashboard__title-section">
+          <h1 class="admin-dashboard__title">Dashboard</h1>
+          <p class="admin-dashboard__subtitle">Employee & Team Performance Analytics</p>
+        </div>
+        <div class="admin-dashboard__actions">
+          <button
+            class="admin-dashboard__btn admin-dashboard__btn--secondary"
+            (click)="refreshData()"
+            [disabled]="isLoading()"
+            aria-label="Refresh dashboard data">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="23 4 23 10 17 10"></polyline>
+              <polyline points="1 20 1 14 7 14"></polyline>
+              <path d="M3.51 9a9 9 0 0 1 14.85-3.36M20.49 15a9 9 0 0 1-14.85 3.36"></path>
+            </svg>
+            Refresh
+          </button>
+        </div>
+      </div>
+
+      <!-- KPI Cards Grid -->
+      <div class="admin-dashboard__kpi-grid">
+        @let stats = dashboardStats();
+        <div class="admin-dashboard__kpi-card">
+          <div class="admin-dashboard__kpi-header">
+            <h3 class="admin-dashboard__kpi-label">Total Employees</h3>
+            <svg class="admin-dashboard__kpi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+          </div>
+          <div class="admin-dashboard__kpi-value">{{ stats.totalEmployees }}</div>
+          <p class="admin-dashboard__kpi-change">Active workforce</p>
+        </div>
+
+        <div class="admin-dashboard__kpi-card">
+          <div class="admin-dashboard__kpi-header">
+            <h3 class="admin-dashboard__kpi-label">Active Employees</h3>
+            <svg class="admin-dashboard__kpi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+            </svg>
+          </div>
+          <div class="admin-dashboard__kpi-value">{{ stats.activeEmployees }}</div>
+          <p class="admin-dashboard__kpi-change">100% Availability</p>
+        </div>
+
+        <div class="admin-dashboard__kpi-card">
+          <div class="admin-dashboard__kpi-header">
+            <h3 class="admin-dashboard__kpi-label">Departments</h3>
+            <svg class="admin-dashboard__kpi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+              <polyline points="9 22 9 12 15 12 15 22"></polyline>
+            </svg>
+          </div>
+          <div class="admin-dashboard__kpi-value">{{ stats.departmentCount }}</div>
+          <p class="admin-dashboard__kpi-change">across organization</p>
+        </div>
+
+        <div class="admin-dashboard__kpi-card">
+          <div class="admin-dashboard__kpi-header">
+            <h3 class="admin-dashboard__kpi-label">Avg. Tenure</h3>
+            <svg class="admin-dashboard__kpi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+          </div>
+          <div class="admin-dashboard__kpi-value">{{ stats.averageExpectancy }}</div>
+          <p class="admin-dashboard__kpi-change">Employee retention</p>
+        </div>
+      </div>
+
+      <!-- Main Content Grid -->
+      <div class="admin-dashboard__main-grid">
+        <!-- Department Distribution -->
+        <section class="admin-dashboard__section admin-dashboard__section--full">
+          <div class="admin-dashboard__section-header">
+            <h2 class="admin-dashboard__section-title">Department Distribution</h2>
+            <p class="admin-dashboard__section-subtitle">Employee count by department</p>
+          </div>
+          <div class="admin-dashboard__dept-list">
+            @for (dept of departmentMetrics(); track dept.name) {
+              <div class="admin-dashboard__dept-item">
+                <div class="admin-dashboard__dept-info">
+                  <span class="admin-dashboard__dept-name">{{ dept.name }}</span>
+                  <span class="admin-dashboard__dept-count">{{ dept.count }} employees</span>
+                </div>
+                <div class="admin-dashboard__dept-bar-container">
+                  <div
+                    class="admin-dashboard__dept-bar"
+                    [style.width.%]="dept.percentage"
+                    [attr.aria-valuenow]="dept.percentage"
+                    role="progressbar"></div>
+                </div>
+                <span class="admin-dashboard__dept-percentage">{{ dept.percentage }}%</span>
+              </div>
+            }
+          </div>
+        </section>
+
+        <!-- Search & Recent Employees -->
+        <section class="admin-dashboard__section">
+          <div class="admin-dashboard__section-header">
+            <h2 class="admin-dashboard__section-title">Recent Employees</h2>
+            <p class="admin-dashboard__section-subtitle">Latest additions</p>
+          </div>
+
+          <!-- Search Box -->
+          <div class="admin-dashboard__search-box">
+            <svg class="admin-dashboard__search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.35-4.35"></path>
+            </svg>
+            <input
+              type="text"
+              class="admin-dashboard__search-input"
+              placeholder="Search employees..."
+              (input)="updateSearch($event)"
+              aria-label="Search employees" />
+          </div>
+
+          <!-- Employees List -->
+          <div class="admin-dashboard__employees-list">
+            @if (recentEmployees().length > 0) {
+              @for (emp of recentEmployees(); track emp.id) {
+                <div class="admin-dashboard__employee-item">
+                  <div class="admin-dashboard__employee-avatar">{{ emp.name.charAt(0) }}</div>
+                  <div class="admin-dashboard__employee-info">
+                    <h4 class="admin-dashboard__employee-name">{{ emp.name }}</h4>
+                    <p class="admin-dashboard__employee-role">{{ emp.role }}</p>
+                  </div>
+                  <div class="admin-dashboard__employee-meta">
+                    <span class="admin-dashboard__employee-dept">{{ emp.department }}</span>
+                  </div>
+                </div>
+              }
+            } @else {
+              <div class="admin-dashboard__empty-state">
+                <p>No employees found</p>
+              </div>
+            }
+          </div>
+        </section>
+
+        <!-- Quick Stats -->
+        <section class="admin-dashboard__section">
+          <div class="admin-dashboard__section-header">
+            <h2 class="admin-dashboard__section-title">Quick Stats</h2>
+            <p class="admin-dashboard__section-subtitle">Key metrics</p>
+          </div>
+          <div class="admin-dashboard__stats-grid">
+            <div class="admin-dashboard__stat">
+              <span class="admin-dashboard__stat-label">Total Records</span>
+              <span class="admin-dashboard__stat-value">{{ dashboardStats().totalEmployees }}</span>
+            </div>
+            <div class="admin-dashboard__stat">
+              <span class="admin-dashboard__stat-label">Teams</span>
+              <span class="admin-dashboard__stat-value">{{ dashboardStats().departmentCount }}</span>
+            </div>
+            <div class="admin-dashboard__stat">
+              <span class="admin-dashboard__stat-label">Status</span>
+              <span class="admin-dashboard__stat-value">Active</span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Footer -->
+      <footer class="admin-dashboard__footer">
+        <p>Last updated: {{ currentDate() | date: 'medium' }}</p>
+      </footer>
+    </main>
+  </div>
+</div>

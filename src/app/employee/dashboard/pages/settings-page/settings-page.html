@@ -1,0 +1,52 @@
+<div class="settings-page">
+  <!-- Settings Header -->
+  <div class="settings-header">
+    <div class="header-content">
+      <h1>
+        <span class="material-icons">settings</span>
+        Settings
+      </h1>
+      <p>Manage your account, security, and preferences</p>
+    </div>
+  </div>
+
+  <!-- Settings Container -->
+  <div class="settings-container">
+    <!-- Tabs Navigation -->
+    <div class="settings-tabs">
+      <button
+        *ngFor="let tab of tabs"
+        [class.active]="activeTab() === tab.id"
+        (click)="selectTab(tab.id)"
+        class="tab-btn"
+        [attr.aria-label]="'Switch to ' + tab.label"
+      >
+        <span class="material-icons">{{ tab.icon }}</span>
+        <span class="tab-label">{{ tab.label }}</span>
+      </button>
+    </div>
+
+    <!-- Settings Content -->
+    <div class="settings-content">
+      <!-- Profile Settings Tab -->
+      <div *ngIf="activeTab() === 'profile'" class="tab-content fade-in">
+        <app-profile-settings></app-profile-settings>
+      </div>
+
+      <!-- Password Change Tab -->
+      <div *ngIf="activeTab() === 'password'" class="tab-content fade-in">
+        <app-password-change></app-password-change>
+      </div>
+
+      <!-- Security Settings Tab -->
+      <div *ngIf="activeTab() === 'security'" class="tab-content fade-in">
+        <app-security-settings></app-security-settings>
+      </div>
+
+      <!-- System Settings Tab -->
+      <div *ngIf="activeTab() === 'system'" class="tab-content fade-in">
+        <app-system-settings></app-system-settings>
+      </div>
+    </div>
+  </div>
+</div>

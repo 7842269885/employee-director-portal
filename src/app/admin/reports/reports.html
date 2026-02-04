@@ -1,0 +1,65 @@
+<div class="reports-container">
+  <h2>Reports Dashboard</h2>
+
+  <div class="reports-grid">
+    <!-- Total Employees Card -->
+    <div class="report-card">
+      <h3>Total Employees</h3>
+      <p class="big-number">{{ employees.length }}</p>
+    </div>
+
+    <!-- Departments Card -->
+    <div class="report-card">
+      <h3>Total Departments</h3>
+      <p class="big-number">{{ departments.length }}</p>
+    </div>
+
+    <!-- Locations Card -->
+    <div class="report-card">
+      <h3>Total Locations</h3>
+      <p class="big-number">{{ locations.length }}</p>
+    </div>
+  </div>
+
+  <!-- Department Breakdown -->
+  <div class="report-section">
+    <h3>Employees by Department</h3>
+    <div class="table-card">
+      <table>
+        <thead>
+          <tr>
+            <th>Department</th>
+            <th>Count</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let dept of departments">
+            <td>{{ dept }}</td>
+            <td>{{ getDepartmentCount(dept) }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Location Breakdown -->
+  <div class="report-section">
+    <h3>Employees by Location</h3>
+    <div class="table-card">
+      <table>
+        <thead>
+          <tr>
+            <th>Location</th>
+            <th>Count</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let loc of locations">
+            <td>{{ loc }}</td>
+            <td>{{ getLocationCount(loc) }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

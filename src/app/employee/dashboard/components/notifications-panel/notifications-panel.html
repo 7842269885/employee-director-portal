@@ -1,0 +1,57 @@
+<!-- Notifications Panel Container -->
+<div class="notifications-panel">
+  <!-- Panel Header -->
+  <div class="notifications-header">
+    <h3 class="notifications-title">
+      <span class="icon">🔔</span>
+      Notifications
+    </h3>
+    @if (unreadCount() > 0) {
+      <span class="unread-badge">{{ unreadCount() }}</span>
+    }
+  </div>
+
+  <!-- Notifications List -->
+  @if ((dashboardData()?.notifications || []).length > 0) {
+    <div class="notifications-content">
+      <ul class="notifications-list">
+        @for (notification of sortedNotifications(); track notification.id) {
+          <li 
+            class="notification-item" 
+            [class.unread]="!notification.isRead"
+            [class]="'notification-' + getTypeClass(notification)"
+            (click)="markAsRead(notification)">
+            
+            <!-- Notification Type Icon -->
+            <span class="notification-type-icon">
+              {{ getTypeIcon(notification) }}
+            </span>
+
+            <!-- Notification Content -->
+            <div class="notification-content">
+              <div class="notification-header">
+                <span class="notification-msg">{{ notification.message }}</span>
+                @if (!notification.isRead) {
+                  <span class="unread-dot"></span>
+                }
+              </div>
+              <span class="notification-time">{{ getRelativeTime(notification.date) }}</span>
+            </div>
+
+            <!-- Notification Type Badge -->
+            <span [class]="'notification-type-badge ' + getTypeClass(notification)">
+              {{ getTypeLabel(notification) }}
+            </span>
+          </li>
+        }
+      </ul>
+    </div>
+  } @else {
+    <!-- Empty State -->
+    <div class="empty-state">
+      <span class="empty-icon">🔔</span>
+      <p class="empty-text">No notifications</p>
+      <p class="empty-subtext">All caught up!</p>
+    </div>
+  }
+</div>

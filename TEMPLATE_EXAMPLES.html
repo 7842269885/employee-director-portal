@@ -1,0 +1,725 @@
+
+<!-- =====================================================
+     TEMPLATE EXAMPLES - COPY & PASTE READY
+     HTML Structure with Classes
+     ===================================================== -->
+
+<!-- =====================================================
+     TOPBAR EXAMPLE
+     ===================================================== -->
+
+<div class="topbar">
+  <div class="topbar__container">
+    <!-- Left Section -->
+    <div class="topbar__left">
+      <!-- Logo -->
+      <a href="/" class="topbar__logo">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/>
+          <polyline points="13 2 13 9 20 9"/>
+        </svg>
+        <span>HR Portal</span>
+      </a>
+
+      <!-- Search Box -->
+      <div class="topbar__search">
+        <svg class="topbar__search-icon" width="16" height="16" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="8"/>
+          <path d="m21 21-4.35-4.35"/>
+        </svg>
+        <input 
+          type="text" 
+          class="topbar__search-input" 
+          placeholder="Search by name or ID..."
+        >
+      </div>
+    </div>
+
+    <!-- Right Section -->
+    <div class="topbar__right">
+      <!-- Add Employee Button -->
+      <button class="topbar__add-btn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <line x1="12" y1="5" x2="12" y2="19"/>
+          <line x1="5" y1="12" x2="19" y2="12"/>
+        </svg>
+        <span>Add Employee</span>
+      </button>
+
+      <!-- Theme Toggle -->
+      <button class="topbar__theme-toggle" title="Toggle theme">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <!-- Sun icon -->
+          <circle cx="12" cy="12" r="5"/>
+          <line x1="12" y1="1" x2="12" y2="3"/>
+          <line x1="12" y1="21" x2="12" y2="23"/>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+          <line x1="1" y1="12" x2="3" y2="12"/>
+          <line x1="21" y1="12" x2="23" y2="12"/>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+        </svg>
+      </button>
+
+      <!-- User Menu -->
+      <button class="topbar__user-menu" title="User menu">
+        <img src="https://via.placeholder.com/32" alt="User avatar">
+      </button>
+    </div>
+  </div>
+</div>
+
+
+<!-- =====================================================
+     SIDEBAR EXAMPLE
+     ===================================================== -->
+
+<nav class="sidebar">
+  <!-- Header -->
+  <div class="sidebar__header">
+    <a href="/" class="sidebar__logo">
+      <svg width="24" height="24"><!-- logo --></svg>
+      Portal
+    </a>
+    <button class="sidebar__close-btn" aria-label="Close sidebar">
+      <svg width="24" height="24"><!-- close icon --></svg>
+    </button>
+  </div>
+
+  <!-- Navigation -->
+  <ul class="sidebar__nav">
+    <!-- Dashboard Item -->
+    <li class="sidebar__nav-item">
+      <a href="/dashboard" class="sidebar__nav-link is-active">
+        <svg><!-- dashboard icon --></svg>
+        Dashboard
+      </a>
+    </li>
+
+    <!-- Employees with Submenu -->
+    <li class="sidebar__nav-item is-expanded">
+      <button class="sidebar__nav-link">
+        <svg><!-- users icon --></svg>
+        Employees
+        <span class="sidebar__expand-icon">
+          <svg width="16" height="16"><!-- chevron down --></svg>
+        </span>
+      </button>
+      <ul class="sidebar__submenu">
+        <li><a href="/employees/directory" class="sidebar__submenu-link is-active">Directory</a></li>
+        <li><a href="/employees/add" class="sidebar__submenu-link">Add Employee</a></li>
+        <li><a href="/employees/import" class="sidebar__submenu-link">Import</a></li>
+      </ul>
+    </li>
+
+    <!-- Reports -->
+    <li class="sidebar__nav-item">
+      <a href="/reports" class="sidebar__nav-link">
+        <svg><!-- chart icon --></svg>
+        Reports
+      </a>
+    </li>
+
+    <!-- Settings -->
+    <li class="sidebar__nav-item">
+      <a href="/settings" class="sidebar__nav-link">
+        <svg><!-- settings icon --></svg>
+        Settings
+      </a>
+    </li>
+  </ul>
+
+  <!-- Footer - User Card -->
+  <div class="sidebar__footer">
+    <div class="sidebar__user-card">
+      <div class="sidebar__user-avatar">JD</div>
+      <div class="sidebar__user-info">
+        <span class="sidebar__user-name">John Doe</span>
+        <span class="sidebar__user-role">Admin</span>
+      </div>
+      <button class="sidebar__user-menu">
+        <svg><!-- more options --></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+
+<!-- =====================================================
+     EMPLOYEE DIRECTORY - TABLE VIEW
+     ===================================================== -->
+
+<div class="directory">
+  <!-- Header -->
+  <div class="directory__header">
+    <h1 class="directory__title">Employee Directory</h1>
+    <p class="directory__subtitle">Manage and view all employees</p>
+  </div>
+
+  <!-- Controls -->
+  <div class="directory__controls">
+    <!-- Search -->
+    <div class="directory__search-box">
+      <label>Search</label>
+      <div class="directory__search-input">
+        <svg><!-- search icon --></svg>
+        <input type="text" placeholder="Name, ID, or email...">
+      </div>
+    </div>
+
+    <!-- Department Filter -->
+    <div class="directory__filter">
+      <label>Department</label>
+      <select>
+        <option value="">All Departments</option>
+        <option value="eng">Engineering</option>
+        <option value="design">Design</option>
+        <option value="hr">HR</option>
+      </select>
+    </div>
+
+    <!-- Location Filter -->
+    <div class="directory__filter">
+      <label>Location</label>
+      <select>
+        <option value="">All Locations</option>
+        <option value="bengaluru">Bengaluru</option>
+        <option value="hyderabad">Hyderabad</option>
+        <option value="pune">Pune</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Table -->
+  <div class="directory__table-wrapper">
+    <table class="directory__table">
+      <thead>
+        <tr>
+          <th>Employee</th>
+          <th>Department</th>
+          <th>Role</th>
+          <th>Email</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Employee Row -->
+        <tr>
+          <td>
+            <div class="directory__employee-cell">
+              <div class="directory__employee-avatar">JD</div>
+              <div class="directory__employee-info">
+                <span class="directory__employee-name">John Doe</span>
+                <span class="directory__employee-id">EMP001</span>
+              </div>
+            </div>
+          </td>
+          <td>Engineering</td>
+          <td>Senior Engineer</td>
+          <td>john@company.com</td>
+          <td>
+            <span class="directory__status is-active">
+              Active
+            </span>
+          </td>
+          <td>
+            <div class="directory__actions">
+              <button class="directory__action-btn" title="View">
+                <svg><!-- eye icon --></svg>
+              </button>
+              <button class="directory__action-btn" title="Edit">
+                <svg><!-- edit icon --></svg>
+              </button>
+              <button class="directory__action-btn danger" title="Delete">
+                <svg><!-- trash icon --></svg>
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Pagination -->
+  <div class="directory__pagination">
+    <span class="directory__pagination-info">
+      Showing 1 to 10 of 325 employees
+    </span>
+    <div class="directory__pagination-controls">
+      <button class="directory__pagination-btn" disabled>Previous</button>
+      <button class="directory__pagination-btn">Next</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- =====================================================
+     ADD/EDIT EMPLOYEE MODAL
+     ===================================================== -->
+
+<div class="modal-overlay is-open">
+  <div class="modal">
+    <!-- Header -->
+    <div class="modal__header">
+      <h2 class="modal__title">Add New Employee</h2>
+      <button class="modal__close" aria-label="Close modal">
+        <svg width="24" height="24"><!-- close icon --></svg>
+      </button>
+    </div>
+
+    <!-- Body -->
+    <div class="modal__body">
+      <form class="form">
+        <!-- Photo Upload -->
+        <div class="form__upload">
+          <label class="form__label">Profile Photo</label>
+          
+          <!-- Photo Preview -->
+          <div class="form__upload-preview">
+            <span class="form__upload-placeholder">JD</span>
+            <button type="button" class="form__upload-remove" title="Remove photo">
+              <svg width="16" height="16"><!-- trash icon --></svg>
+            </button>
+          </div>
+
+          <!-- Upload Area -->
+          <div class="form__upload-dropzone">
+            <svg width="32" height="32"><!-- upload icon --></svg>
+            <p class="form__upload-text">
+              Drag and drop or <span class="form__upload-highlight">choose file</span>
+            </p>
+            <input type="file" accept="image/*" style="display: none;">
+          </div>
+        </div>
+
+        <!-- Personal Information Section -->
+        <div class="form__section">
+          <h3 class="form__section-title">Personal Information</h3>
+          
+          <div class="form__grid">
+            <!-- First Name -->
+            <div class="form__group has-error">
+              <label class="form__label">
+                First Name
+                <span class="form__required">*</span>
+              </label>
+              <input type="text" class="form__input" placeholder="John">
+              <div class="form__error">
+                <svg width="16" height="16"><!-- error icon --></svg>
+                This field is required
+              </div>
+            </div>
+
+            <!-- Last Name -->
+            <div class="form__group has-success">
+              <label class="form__label">
+                Last Name
+                <span class="form__required">*</span>
+              </label>
+              <input type="text" class="form__input" placeholder="Doe">
+              <div class="form__success">
+                <svg width="16" height="16"><!-- check icon --></svg>
+                Looks good!
+              </div>
+            </div>
+          </div>
+
+          <div class="form__grid">
+            <!-- Date of Birth -->
+            <div class="form__group">
+              <label class="form__label">Date of Birth</label>
+              <input type="date" class="form__input">
+            </div>
+
+            <!-- Gender -->
+            <div class="form__group">
+              <label class="form__label">Gender</label>
+              <select class="form__select">
+                <option value="">Select</option>
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contact Information Section -->
+        <div class="form__section">
+          <h3 class="form__section-title">Contact Information</h3>
+          
+          <div class="form__grid">
+            <!-- Email -->
+            <div class="form__group">
+              <label class="form__label">
+                Email
+                <span class="form__required">*</span>
+              </label>
+              <input type="email" class="form__input" placeholder="john@company.com">
+            </div>
+
+            <!-- Phone -->
+            <div class="form__group">
+              <label class="form__label">
+                Phone
+                <span class="form__required">*</span>
+              </label>
+              <input type="tel" class="form__input" placeholder="+1 (555) 000-0000">
+            </div>
+          </div>
+
+          <div class="form__grid">
+            <!-- Address -->
+            <div class="form__group">
+              <label class="form__label">Address</label>
+              <input type="text" class="form__input" placeholder="Street address">
+            </div>
+
+            <!-- City -->
+            <div class="form__group">
+              <label class="form__label">City</label>
+              <input type="text" class="form__input" placeholder="City">
+            </div>
+          </div>
+        </div>
+
+        <!-- Employment Details Section -->
+        <div class="form__section">
+          <h3 class="form__section-title">Employment Details</h3>
+          
+          <div class="form__grid">
+            <!-- Department -->
+            <div class="form__group">
+              <label class="form__label">
+                Department
+                <span class="form__required">*</span>
+              </label>
+              <select class="form__select">
+                <option value="">Select Department</option>
+                <option value="eng">Engineering</option>
+                <option value="design">Design</option>
+                <option value="hr">HR</option>
+              </select>
+            </div>
+
+            <!-- Role -->
+            <div class="form__group">
+              <label class="form__label">
+                Role
+                <span class="form__required">*</span>
+              </label>
+              <input type="text" class="form__input" placeholder="Job Title">
+            </div>
+          </div>
+
+          <div class="form__grid">
+            <!-- Joining Date -->
+            <div class="form__group">
+              <label class="form__label">Joining Date</label>
+              <input type="date" class="form__input">
+            </div>
+
+            <!-- Employment Type -->
+            <div class="form__group">
+              <label class="form__label">Employment Type</label>
+              <select class="form__select">
+                <option value="">Select Type</option>
+                <option value="full-time">Full-Time</option>
+                <option value="part-time">Part-Time</option>
+                <option value="contract">Contract</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bio -->
+        <div class="form__group">
+          <label class="form__label">Bio</label>
+          <textarea class="form__textarea" placeholder="Add a short bio..."></textarea>
+          <span class="form__hint">Max 500 characters</span>
+        </div>
+      </form>
+    </div>
+
+    <!-- Footer -->
+    <div class="modal__footer">
+      <button class="form__button button--secondary">Cancel</button>
+      <button class="form__button button--primary">Add Employee</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- =====================================================
+     EMPLOYEE PROFILE CARD
+     ===================================================== -->
+
+<div class="profile">
+  <!-- Header -->
+  <div class="profile__header">
+    <div class="profile__header-content">
+      <div class="profile__avatar">
+        <img src="https://via.placeholder.com/150" alt="John Doe">
+      </div>
+      <div class="profile__header-info">
+        <h1 class="profile__name">John Doe</h1>
+        <p class="profile__role">Senior Software Engineer</p>
+        <div class="profile__meta">
+          <span class="profile__meta-item">
+            <svg width="16" height="16"><!-- building icon --></svg>
+            Engineering
+          </span>
+          <span class="profile__meta-item">
+            <svg width="16" height="16"><!-- location icon --></svg>
+            Bengaluru, India
+          </span>
+          <span class="profile__status-badge is-active">Active</span>
+        </div>
+        <div class="profile__actions">
+          <button class="profile__action-btn primary">
+            <svg width="18" height="18"><!-- edit icon --></svg>
+            <span>Edit</span>
+          </button>
+          <button class="profile__action-btn secondary">
+            <svg width="18" height="18"><!-- message icon --></svg>
+            <span>Message</span>
+          </button>
+          <button class="profile__action-btn secondary">
+            <svg width="18" height="18"><!-- phone icon --></svg>
+            <span>Call</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contact Information -->
+  <div class="profile__card">
+    <h3 class="profile__card-title">Contact Information</h3>
+    <div class="profile__info-grid">
+      <div class="profile__info-item">
+        <span class="profile__info-label">Email</span>
+        <a href="mailto:john@company.com" class="profile__info-value">john@company.com</a>
+      </div>
+      <div class="profile__info-item">
+        <span class="profile__info-label">Phone</span>
+        <a href="tel:+919876543210" class="profile__info-value">+91 9876 543210</a>
+      </div>
+      <div class="profile__info-item">
+        <span class="profile__info-label">Address</span>
+        <span class="profile__info-value">123 Tech Street, Bengaluru</span>
+      </div>
+      <div class="profile__info-item">
+        <span class="profile__info-label">Employee ID</span>
+        <span class="profile__info-value">EMP001</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Employment Details -->
+  <div class="profile__card">
+    <h3 class="profile__card-title">Employment Details</h3>
+    <div class="profile__info-grid">
+      <div class="profile__info-item">
+        <span class="profile__info-label">Department</span>
+        <span class="profile__info-value">Engineering</span>
+      </div>
+      <div class="profile__info-item">
+        <span class="profile__info-label">Joining Date</span>
+        <span class="profile__info-value">January 15, 2022</span>
+      </div>
+      <div class="profile__info-item">
+        <span class="profile__info-label">Employment Type</span>
+        <span class="profile__info-value">Full-Time</span>
+      </div>
+      <div class="profile__info-item">
+        <span class="profile__info-label">Manager</span>
+        <span class="profile__info-value">Jane Smith</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Skills -->
+  <div class="profile__card">
+    <h3 class="profile__card-title">Skills</h3>
+    <div class="profile__skills">
+      <span class="profile__skill-badge">Angular</span>
+      <span class="profile__skill-badge">TypeScript</span>
+      <span class="profile__skill-badge">React</span>
+      <span class="profile__skill-badge">Node.js</span>
+      <span class="profile__skill-badge">AWS</span>
+    </div>
+  </div>
+
+  <!-- Work History Timeline -->
+  <div class="profile__card">
+    <h3 class="profile__card-title">Work History</h3>
+    <div class="profile__timeline">
+      <div class="profile__timeline-item is-current">
+        <span class="profile__timeline-date">2022 - Now</span>
+        <div class="profile__timeline-content">
+          <h4 class="profile__timeline-title">Senior Software Engineer</h4>
+          <p class="profile__timeline-description">Leading frontend development and mentoring junior engineers</p>
+        </div>
+      </div>
+      <div class="profile__timeline-item">
+        <span class="profile__timeline-date">2020-2022</span>
+        <div class="profile__timeline-content">
+          <h4 class="profile__timeline-title">Software Engineer</h4>
+          <p class="profile__timeline-description">Full-stack development with Angular and Node.js</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- =====================================================
+     ADMIN DASHBOARD
+     ===================================================== -->
+
+<div class="dashboard">
+  <!-- Header -->
+  <div class="dashboard__header">
+    <h1 class="dashboard__title">Dashboard</h1>
+    <span class="dashboard__date-range">
+      <svg width="20" height="20"><!-- calendar icon --></svg>
+      Jan 1 - Jan 31, 2025
+    </span>
+  </div>
+
+  <!-- KPI Cards Grid -->
+  <div class="dashboard__kpi-grid">
+    <!-- Total Employees Card -->
+    <div class="dashboard__kpi-card">
+      <div class="dashboard__kpi-content">
+        <div class="dashboard__kpi-info">
+          <span class="dashboard__kpi-label">Total Employees</span>
+          <span class="dashboard__kpi-value">325</span>
+          <span class="dashboard__kpi-change positive">
+            <svg width="16" height="16"><!-- up arrow --></svg>
+            +5% from last month
+          </span>
+        </div>
+        <div class="dashboard__kpi-icon primary">👥</div>
+      </div>
+    </div>
+
+    <!-- On Leave Card -->
+    <div class="dashboard__kpi-card">
+      <div class="dashboard__kpi-content">
+        <div class="dashboard__kpi-info">
+          <span class="dashboard__kpi-label">On Leave Today</span>
+          <span class="dashboard__kpi-value">8</span>
+          <span class="dashboard__kpi-change neutral">No change from yesterday</span>
+        </div>
+        <div class="dashboard__kpi-icon warning">📅</div>
+      </div>
+    </div>
+
+    <!-- New Hires Card -->
+    <div class="dashboard__kpi-card">
+      <div class="dashboard__kpi-content">
+        <div class="dashboard__kpi-info">
+          <span class="dashboard__kpi-label">New Hires (This Month)</span>
+          <span class="dashboard__kpi-value">12</span>
+          <span class="dashboard__kpi-change positive">
+            <svg width="16" height="16"><!-- up arrow --></svg>
+            +12% YoY
+          </span>
+        </div>
+        <div class="dashboard__kpi-icon success">✨</div>
+      </div>
+    </div>
+
+    <!-- Attrition Rate Card -->
+    <div class="dashboard__kpi-card">
+      <div class="dashboard__kpi-content">
+        <div class="dashboard__kpi-info">
+          <span class="dashboard__kpi-label">Attrition Rate</span>
+          <span class="dashboard__kpi-value">2.1%</span>
+          <span class="dashboard__kpi-change negative">
+            <svg width="16" height="16"><!-- down arrow --></svg>
+            +0.5% from last month
+          </span>
+        </div>
+        <div class="dashboard__kpi-icon danger">📉</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Charts Section -->
+  <div class="dashboard__charts-grid">
+    <!-- Department Distribution Chart -->
+    <div class="dashboard__chart-card">
+      <div class="dashboard__chart-header">
+        <h3 class="dashboard__chart-title">Department Distribution</h3>
+        <div class="dashboard__chart-menu">
+          <button class="is-active">This Month</button>
+          <button>Last Month</button>
+          <button>This Year</button>
+        </div>
+      </div>
+      <div class="dashboard__chart-container">
+        <div class="dashboard__chart-bar">
+          <div class="bar" style="height: 85%;" data-value="98"></div>
+          <span class="label">Engineering</span>
+        </div>
+        <div class="dashboard__chart-bar">
+          <div class="bar" style="height: 62%;" data-value="71"></div>
+          <span class="label">Design</span>
+        </div>
+        <div class="dashboard__chart-bar">
+          <div class="bar" style="height: 45%;" data-value="52"></div>
+          <span class="label">HR</span>
+        </div>
+        <div class="dashboard__chart-bar">
+          <div class="bar" style="height: 70%;" data-value="81"></div>
+          <span class="label">Sales</span>
+        </div>
+        <div class="dashboard__chart-bar">
+          <div class="bar" style="height: 38%;" data-value="44"></div>
+          <span class="label">Marketing</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recent Activity -->
+    <div class="dashboard__activity-card">
+      <h3 class="dashboard__activity-title">Recent Activity</h3>
+      <div class="dashboard__activity-list">
+        <div class="dashboard__activity-item success">
+          <div class="dashboard__activity-avatar">JD</div>
+          <div class="dashboard__activity-content">
+            <p class="dashboard__activity-message">
+              <strong>John Doe</strong> added a new employee
+            </p>
+            <span class="dashboard__activity-time">2 hours ago</span>
+          </div>
+        </div>
+        <div class="dashboard__activity-item warning">
+          <div class="dashboard__activity-avatar">SM</div>
+          <div class="dashboard__activity-content">
+            <p class="dashboard__activity-message">
+              <strong>Sarah Miller</strong> approved leave request
+            </p>
+            <span class="dashboard__activity-time">4 hours ago</span>
+          </div>
+        </div>
+        <div class="dashboard__activity-item">
+          <div class="dashboard__activity-avatar">AD</div>
+          <div class="dashboard__activity-content">
+            <p class="dashboard__activity-message">
+              <strong>Alex Davis</strong> updated employee profile
+            </p>
+            <span class="dashboard__activity-time">1 day ago</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- End of Template Examples -->

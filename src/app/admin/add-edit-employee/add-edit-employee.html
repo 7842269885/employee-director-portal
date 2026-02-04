@@ -1,0 +1,15 @@
+<div class="form-card">
+  <h2>{{ editMode ? 'Edit' : 'Add' }} Employee</h2>
+  <div class="fields">
+    <label>Employee ID<input [(ngModel)]="model.id"></label>
+    <label>Name<input [(ngModel)]="model.name"></label>
+    <label>Department<select [(ngModel)]="model.department"><option>Engineering</option><option>Design</option><option>HR</option></select></label>
+    <label>Role<input [(ngModel)]="model.role"></label>
+    <label>Email<input [(ngModel)]="model.email" type="email"></label>
+    <label>Location<input [(ngModel)]="model.location"></label>
+  </div>
+  <div class="actions">
+    <button (click)="save()" class="btn">Save</button>
+    <button (click)="cancel()" class="btn ghost">Cancel</button>
+  </div>
+</div>

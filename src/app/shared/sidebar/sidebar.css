@@ -1,0 +1,5 @@
+.sidebar{width:220px;padding:16px;background:#fff;border-right:1px solid #eef2f6;height:100vh}
+.sidebar ul{list-style:none;padding:0;margin:0}
+.sidebar li{margin:8px 0}
+.sidebar a{color:#344054;text-decoration:none;padding:8px 10px;display:block;border-radius:8px}
+.sidebar a.active{background:#eef7ff;color:#0b5ed7}

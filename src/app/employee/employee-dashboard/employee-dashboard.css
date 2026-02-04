@@ -1,0 +1,6 @@
+.layout{display:flex;flex-direction:column;height:100vh}
+.container{display:flex;flex:1}
+.content{flex:1;padding:20px;background:linear-gradient(135deg, #faf5ff 0%, #f3e8ff 100%);overflow-y:auto}
+.welcome{margin-bottom:20px;background:linear-gradient(135deg, #a78bfa 0%, #7c3aed 100%);color:white;padding:2rem;border-radius:12px;box-shadow:0 8px 24px rgba(124,58,237,0.25)}
+.welcome h2{margin:0 0 0.5rem;font-size:28px;font-weight:700}
+.welcome p{margin:0;opacity:0.95;font-size:16px}

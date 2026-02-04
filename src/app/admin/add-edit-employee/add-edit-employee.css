@@ -1,0 +1,6 @@
+.form-card{padding:16px;background:#fff;border-radius:12px;box-shadow:0 6px 20px rgba(20,40,80,0.04)}
+.fields label{display:block;margin-bottom:8px}
+.fields input,.fields select{width:100%;padding:8px;border-radius:8px;border:1px solid #e6eef8}
+.actions{display:flex;gap:8px;margin-top:12px}
+.btn{background:#0b5ed7;color:#fff;padding:8px 12px;border-radius:8px;border:0}
+.btn.ghost{background:#f3f6fb;color:#0b5ed7}

@@ -1,0 +1,67 @@
+<!-- Announcements Panel Container -->
+<div class="announcements-panel">
+  <!-- Panel Header -->
+  <div class="announcements-header">
+    <h3 class="announcements-title">
+      <span class="icon">📢</span>
+      Announcements
+    </h3>
+    <span class="announcements-count">{{ (dashboardData()?.announcements || []).length }}</span>
+  </div>
+
+  <!-- Announcements List -->
+  @if ((dashboardData()?.announcements || []).length > 0) {
+    <div class="announcements-content">
+      <ul class="announcements-list">
+        @for (announcement of sortedAnnouncements(); track announcement.id) {
+          <li class="announcement-item" [class]="'announcement-' + getTypeClass(announcement.type || 'general')">
+            <!-- Announcement Type Icon -->
+            <span class="announcement-type-icon">
+              {{ getTypeIcon(announcement.type || 'general') }}
+            </span>
+
+            <!-- Announcement Content -->
+            <div class="announcement-content">
+              <!-- Header with Title and Priority -->
+              <div class="announcement-header">
+                <span class="announcement-title">{{ announcement.title }}</span>
+                <span [class]="'announcement-priority ' + getPriorityClass(announcement.priority)">
+                  {{ announcement.priority | titlecase }}
+                </span>
+              </div>
+
+              <!-- Description -->
+              <p class="announcement-description">{{ announcement.description }}</p>
+
+              <!-- Footer with Date and Department -->
+              <div class="announcement-footer">
+                <span class="announcement-date">{{ formatDate(announcement.date) }}</span>
+                <span class="announcement-sep">•</span>
+                <span class="announcement-dept">{{ announcement.department || 'General' }}</span>
+
+                <!-- Download Button if has attachment -->
+                @if (announcement.attachment) {
+                  <span class="announcement-sep">•</span>
+                  <button 
+                    class="btn-download"
+                    (click)="downloadFile(announcement.attachment)"
+                    aria-label="Download attachment"
+                    title="Download">
+                    📥 Download
+                  </button>
+                }
+              </div>
+            </div>
+          </li>
+        }
+      </ul>
+    </div>
+  } @else {
+    <!-- Empty State -->
+    <div class="empty-state">
+      <span class="empty-icon">📢</span>
+      <p class="empty-text">No announcements</p>
+      <p class="empty-subtext">Check back later for updates</p>
+    </div>
+  }
+</div>

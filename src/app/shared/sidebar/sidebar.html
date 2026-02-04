@@ -1,0 +1,20 @@
+<nav class="sidebar">
+  <ul>
+    <li *ngIf="role === 'employee'"><a routerLink="/employee" routerLinkActive="active">Dashboard</a></li>
+    <li *ngIf="role === 'employee'"><a routerLink="/employee/directory" routerLinkActive="active">Employee Directory</a></li>
+    <li *ngIf="role === 'employee'"><a routerLink="/employee/profile" routerLinkActive="active">My Profile</a></li>
+    <li *ngIf="role === 'employee'"><a routerLink="/employee/leaves" routerLinkActive="active">My Leaves</a></li>
+    <li *ngIf="role === 'employee'"><a routerLink="/employee/work-progress" routerLinkActive="active">Work Progress</a></li>
+    <li *ngIf="role === 'employee'"><a routerLink="/employee/settings" routerLinkActive="active">Settings</a></li>
+
+    <li *ngIf="role === 'admin'"><a routerLink="/admin" routerLinkActive="active">Dashboard</a></li>
+    <li *ngIf="role === 'admin'"><a routerLink="/admin/manage-employees" routerLinkActive="active">Manage Employees</a></li>
+    <li *ngIf="role === 'admin'"><a routerLink="/admin/add-employee" routerLinkActive="active">Add Employee</a></li>
+    <li *ngIf="role === 'admin'"><a routerLink="/admin/leaves-approval" routerLinkActive="active">Leaves Approval</a></li>
+    <li *ngIf="role === 'admin'"><a routerLink="/admin/reports" routerLinkActive="active">Reports</a></li>
+    <li *ngIf="role === 'admin'"><a routerLink="/admin/work-progress" routerLinkActive="active">Work Progress</a></li>
+    <li *ngIf="role === 'admin'"><a routerLink="/admin/settings" routerLinkActive="active">Settings</a></li>
+
+    <li><a (click)="logout()">Logout</a></li>
+  </ul>
+</nav>

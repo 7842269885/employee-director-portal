@@ -1,0 +1,32 @@
+/* Holiday Calendar Card - Optimized */
+.calendar-card { background: white; border-radius: 0.75rem; box-shadow: 0 1px 3px rgba(0,0,0,0.08); border: 1px solid #e2e8f0; overflow: hidden; transition: all 0.2s; }
+.calendar-card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.12); }
+
+.card-header { padding: 1rem 1.25rem; border-bottom: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%); }
+.card-title { margin: 0; font-size: 1rem; font-weight: 700; color: #1e293b; display: flex; align-items: center; gap: 0.5rem; }
+
+.calendar-nav { display: flex; justify-content: space-between; align-items: center; padding: 1rem 1.25rem; border-bottom: 1px solid #e2e8f0; }
+.month-year { font-weight: 700; color: #1e293b; font-size: 0.95rem; }
+.nav-btn { background: none; border: 1px solid #e2e8f0; border-radius: 0.375rem; padding: 0.375rem 0.75rem; cursor: pointer; transition: all 0.2s; }
+.nav-btn:hover { background: #f8fafc; border-color: #0d47a1; color: #0d47a1; }
+
+.calendar { padding: 1.25rem; }
+.weekday-header { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.5rem; margin-bottom: 0.75rem; }
+.weekday { text-align: center; font-size: 0.75rem; font-weight: 700; color: #64748b; text-transform: uppercase; padding: 0.5rem 0; }
+
+.calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.5rem; }
+.calendar-day { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; border-radius: 0.375rem; border: 1px solid #e2e8f0; cursor: pointer; transition: all 0.2s; font-size: 0.85rem; color: #1e293b; }
+.calendar-day:hover { background: #f8fafc; border-color: #0d47a1; }
+.calendar-day.other-month { color: #cbd5e1; }
+.calendar-day.today { background: #0d47a1; color: white; font-weight: 700; border-color: #0d47a1; }
+.calendar-day.holiday { background: #fee2e2; color: #7f1d1d; font-weight: 600; border-color: #f87171; }
+
+.holiday-list { padding: 1.25rem; border-top: 1px solid #e2e8f0; max-height: 250px; overflow-y: auto; }
+.holiday-item { padding: 0.75rem; margin-bottom: 0.5rem; background: #f8fafc; border-left: 3px solid #f87171; border-radius: 0.375rem; }
+.holiday-name { font-weight: 600; color: #1e293b; font-size: 0.875rem; }
+.holiday-date { font-size: 0.8125rem; color: #64748b; margin-top: 0.25rem; }
+
+@media (max-width: 768px) {
+  .calendar-nav { flex-direction: column; gap: 0.75rem; }
+  .calendar { padding: 1rem; }
+}
